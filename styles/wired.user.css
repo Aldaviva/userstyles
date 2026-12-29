@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Wired
 @namespace      https://aldaviva.com/userstyles/
-@version        1.0.11
+@version        1.1.0
 @description    Dark mode for articles
 @author         Ben Hutchison <ben@aldaviva.com> (https://aldaviva.com)
 @license        MIT
@@ -12,8 +12,13 @@
 @-moz-document domain("wired.com") {
     
     .coral-comments__container,
-    div[class^='ActionBarWrapperContent'] {
-        display: none;
+    div[class^='ActionBarWrapperContent'],
+    nav + div[data-testid="one-nav-row-grid"]:has(div[class*="CurationBannerWrapper-"]),
+    div[class*="ArticlePageCommentingGrid-"],
+    div[class*="ArticlePageContentFooterGrid-"],
+    footer,
+    div[class*="PaywallInlineBarrierWithWrapperGrid-"] {
+        display: none !important;
     }
     
     @media (prefers-color-scheme: dark) {
@@ -26,21 +31,28 @@
         #bookmark,
         #link-banner,
         .article-white-background,
-        a.button {
+        a.button,
+/*         div[class*="GridWrapper-"], */
+        header > div:first-child,
+        nav {
             background-color: black !important;
         }
         
         h2,
-        div[data-testid="ContentHeaderRubricDateBlock"] :is(.rubric__link, time),
+        h1,
+        /* div[data-testid="ContentHeaderRubricDateBlock"] :is(.rubric__link, time), */
         .caption__credit,
         div[data-testid="SectionTitle"] header,
-        nav a:link,
+/*         nav a:link, */
         .standard-navigation__section--utility-links-login a,
-        div[class*="ProductSummaryGridShowMoreLessWrapper-"] a {
+        div[class*="ProductSummaryGridShowMoreLessWrapper-"] a,
+        span[data-testid="hamburger_menu"],
+        span[data-testid="identityDropdown"],
+        nav a {
             color: white !important;
         }
         
-        #main-content :is(li, p, a:not(.button):link, a:not(.button):visited),
+        .article-body__content :is(li, p, a:not(.button):link, a:not(.button):visited),
         .recirc-list__items .byline__name,
         .heading-h3,
         .heading-h4,
@@ -52,7 +64,10 @@
         header[class*="ProductSummaryGridTitle-"],
         div[class*="ProductSummaryBrandAndName-"],
         .caption__text,
-        div[class*="PullQuoteEmbedCredit-"] {
+        div[class*="PullQuoteEmbedCredit-"],
+        .lead-in-text,
+        .rubric.link,
+        div[data-testid="ContentHeaderRubric"] time {
             color: hsl(0 0% 90% / 1) !important;
         }
         
@@ -61,8 +76,11 @@
             color: hsl(201 95% 62% / 1) !important;
         }
         
-        .content-header__accreditation div,
-        .summary-item__content .summary-item__dek {
+        /* .content-header__accreditation div, */
+        .summary-item__content .summary-item__dek,
+        .content-header-text div,
+        div[class*="ContentHeaderDek-"],
+        span[class*="MixedMediaCarouselTextCaption-"] {
             color: hsl(0 0% 80% / 1) !important;
         }
         
@@ -81,10 +99,11 @@
             background-color: hsl(0 0% 10% / 1) !important;
         }
         
+        nav svg g,
         .standard-navigation__drawer-toggle svg path,
         .social-icons__link .icon path,
         button[class*="GalleryEmbedControlsButton-"] svg {
-            fill: white;
+            fill: white !important;
         }
         
         header.site-navigation a[data-testid="Logo"] img,
@@ -105,11 +124,11 @@
             stroke: white;
         }
         
-        header .byline__name {
+        /*header .byline__name {
             background-color: white;
-        }
+        }*/
         
-        header .byline__name a {
+        header .byline__name :is(a, a:link, a:visited) {
             color: black !important;
             background-color: white !important;
         }
@@ -134,9 +153,17 @@
             border-color: hsl(0 0% 90% / 1);
         }
         
-        h1:not([class*="SplitScreenContentHeader"]) {
-            color: white !important;
+        .link-button.icon.text svg path {
+            fill: hsl(0 0% 90% / 1);
         }
+        
+        .link-button.icon.text:disabled svg path {
+            fill: hsl(0 0% 40% / 1);
+        }
+        
+        /*h1:not([class*="SplitScreenContentHeader"]) {
+            color: white !important;
+        }*/
         
     }
 }
