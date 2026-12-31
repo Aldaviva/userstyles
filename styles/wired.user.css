@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Wired
 @namespace      https://aldaviva.com/userstyles/
-@version        1.1.0
+@version        1.2.0
 @description    Dark mode for articles
 @author         Ben Hutchison <ben@aldaviva.com> (https://aldaviva.com)
 @license        MIT
@@ -16,34 +16,156 @@
     nav + div[data-testid="one-nav-row-grid"]:has(div[class*="CurationBannerWrapper-"]),
     div[class*="ArticlePageCommentingGrid-"],
     div[class*="ArticlePageContentFooterGrid-"],
-    footer,
+    footer.site-footer--with-store,
     div[class*="PaywallInlineBarrierWithWrapperGrid-"] {
         display: none !important;
     }
     
     @media (prefers-color-scheme: dark) {
+        .wired-us.light, .wired-us.light.theme-standard, .wired-us.light .theme-standard {
+            --color-surface: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-subtle: hsl(from var(--c5) h s calc(100 - l));
+            --color-surface-accent: hsl(from var(--a5) h s calc(100 - l));
+            --color-text: hsl(from var(--c1) h s calc(100 - l));
+            --color-text-subtle: hsl(from var(--c2) h s calc(100 - l));
+            --color-text-link: hsl(from var(--c1) h s calc(100 - l));
+            --color-text-accent: hsl(from var(--b2) h s calc(100 - l));
+            --color-icon: hsl(from var(--c1) h s calc(100 - l));
+            --color-icon-subtle: hsl(from var(--c3) h s calc(100 - l));
+            --color-icon-accent: hsl(from var(--b2) h s calc(100 - l));
+            --color-border: hsl(from var(--a1) h s calc(100 - l));
+            --color-border-subtle: hsl(from var(--c4) h s calc(100 - l));
+            --color-border-accent: hsl(from var(--b2) h s calc(100 - l));
+            --color-divider: hsl(from var(--c4) h s calc(100 - l));
+            --color-logo-neutral: hsl(from var(--a1) h s calc(100 - l));
+            --color-logo-accent: hsl(from var(--a1) h s calc(100 - l));
+            --color-logo-featured: hsl(from var(--featured1) h s calc(100 - l));
+            --color-surface-ad: hsl(from var(--c5) h s calc(100 - l));
+            --color-text-ad: hsl(from var(--c6) h s calc(100 - l));
+            --color-surface-hover: hsl(from var(--c7) h s calc(100 - l));
+            --color-surface-pressed: hsl(from var(--c4) h s calc(100 - l));
+            --color-text-active: hsl(from var(--b2) h s calc(100 - l));
+            --color-text-success: hsl(from var(--e1) h s calc(100 - l));
+            --color-text-error: hsl(from var(--e2) h s calc(100 - l));
+            --color-text-disabled: hsl(from var(--c2) h s calc(100 - l));
+            --color-icon-active: hsl(from var(--b2) h s calc(100 - l));
+            --color-icon-disabled: hsl(from var(--c4) h s calc(100 - l));
+            --color-border-input: hsl(from var(--a1) h s calc(100 - l));
+            --color-border-hover: hsl(from var(--a1) h s calc(100 - l));
+            --color-border-active: hsl(from var(--b2) h s calc(100 - l));
+            --color-border-success: hsl(from var(--e1) h s calc(100 - l));
+            --color-border-error: hsl(from var(--e2) h s calc(100 - l));
+            --color-border-focus: hsl(from var(--a1) h s calc(100 - l));
+            --color-border-disabled: hsl(from var(--c4) h s calc(100 - l));
+            --color-surface-card-active: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-card-active: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-card-disabled: hsl(from var(--c4) h s calc(100 - l));
+            --color-text-card-disabled: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-placeholder: hsl(from var(--c4) h s calc(100 - l));
+            --color-text-placeholder: hsl(from var(--c1) h s calc(100 - l));
+            --color-action-brand-default: hsl(from var(--a1) h s calc(100 - l));
+            --color-action-brand-hover: hsl(from var(--c6) h s calc(100 - l));
+            --color-action-brand-pressed: hsl(from var(--a2) h s calc(100 - l));
+            --color-action-brand-inverse: hsl(from var(--a3) h s calc(100 - l));
+            --color-action-utility-default: hsl(from var(--a1) h s calc(100 - l));
+            --color-action-utility-hover: hsl(from var(--c6) h s calc(100 - l));
+            --color-action-utility-pressed: hsl(from var(--a2) h s calc(100 - l));
+            --color-action-utility-inverse: hsl(from var(--a3) h s calc(100 - l));
+            --color-text-heading: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-subheading: hsl(from var(--c1) h s calc(100 - l));
+            --color-text-dek: hsl(from var(--a2) h s calc(100 - l));
+            --color-text-pubdate: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-image-caption: hsl(from var(--a2) h s calc(100 - l));
+            --color-text-image-credit: hsl(from var(--a2) h s calc(100 - l));
+            --color-text-blockquote: hsl(from var(--c1) h s calc(100 - l));
+            --color-text-pricing: hsl(from var(--b2) h s calc(100 - l));
+            --color-border-story: hsl(from var(--c4) h s calc(100 - l));
+            --color-border-pullquote: hsl(from var(--c1) h s calc(100 - l));
+            --color-surface-byline-card: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-byline-card: hsl(from var(--a3) h s calc(100 - l));
+            --color-border-byline-card: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-byline: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-byline-link: hsl(from var(--a1) h s calc(100 - l));
+            --color-surface-rubric-card: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-rubric-card: hsl(from var(--a3) h s calc(100 - l));
+            --color-text-rubric: hsl(from var(--a1) h s calc(100 - l));
+            --color-surface-badge: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-badge: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-status-card: hsl(from var(--e2) h s calc(100 - l));
+            --color-text-status-card: hsl(from var(--a3) h s calc(100 - l));
+            --color-text-status: hsl(from var(--e2) h s calc(100 - l));
+            --color-surface-navigation: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-navigation-elevated: hsl(from var(--c5) h s calc(100 - l));
+            --color-text-navigation: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-navigation-elevated: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-navigation-brand: hsl(from var(--b2) h s calc(100 - l));
+            --color-text-navigation-accent: hsl(from var(--b2) h s calc(100 - l));
+            --color-text-navigation-emphasis: hsl(from var(--b2) h s calc(100 - l));
+            --color-border-navigation: hsl(from var(--a1) h s calc(100 - l));
+            --color-border-sub-navigation: hsl(from var(--c4) h s calc(100 - l));
+            --color-border-navigation-active: hsl(from var(--b2) h s calc(100 - l));
+            --color-surface-navigation-overlay: hsl(from var(--c8) h s calc(100 - l));
+            --color-surface-navigation-feature: hsl(from var(--a1) h s calc(100 - l));
+            --color-text-navigation-feature: hsl(from var(--a3) h s calc(100 - l));
+            --color-surface-navigation-feature-brand: hsl(from var(--b2) h s calc(100 - l));
+            --color-surface-navigation-feature-brand-hover: hsl(from var(--a2) h s calc(100 - l));
+            --color-surface-navigation-feature-brand-pressed: hsl(from var(--c1) h s calc(100 - l));
+            --color-overlay-strong-solid: hsl(from var(--transparent-70) h s calc(100 - l));
+            --color-overlay-subtle-solid: hsl(from var(--transparent-50) h s calc(100 - l));
+            --color-overlay-strong-0deg: hsl(from var(--gradient-strong-0deg) h s calc(100 - l));
+            --color-overlay-strong-90deg: hsl(from var(--gradient-strong-90deg) h s calc(100 - l));
+            --color-overlay-strong-180deg: hsl(from var(--gradient-strong-180deg) h s calc(100 - l));
+            --color-overlay-strong-270deg: hsl(from var(--gradient-strong-270deg) h s calc(100 - l));
+            --color-overlay-subtle-0deg: hsl(from var(--gradient-subtle-0deg) h s calc(100 - l));
+            --color-overlay-subtle-90deg: hsl(from var(--gradient-subtle-90deg) h s calc(100 - l));
+            --color-overlay-subtle-180deg: hsl(from var(--gradient-subtle-180deg) h s calc(100 - l));
+            --color-overlay-subtle-270deg: hsl(from var(--gradient-subtle-270deg) h s calc(100 - l));
+            --color-overlay-badge: hsl(from var(--transparent-50) h s calc(100 - l));
+            --color-overlay-inverse: hsl(from var(--a3) h s calc(100 - l));
+        }
+   
         html {
             color-scheme: dark;
         }
         
-        .page,
+        .page {
+            background-color: black !important;
+        }
+
+        div[class*="UnifiedProductCardProConsAccordionItemContainerTitle-"],
+        div[class*="UnifiedProductCardProConsAccordionItemContainerLabel-"] {
+            color: white !important;
+        }
+
+        article > div:nth-child(2) :is(li, p, a:not(.button):link, a:not(.button):visited),
+        div[class*="ProductSummaryBrandAndName-"],
+        span[class*="ProductSummaryHedText-"],
+        div[class*="ProductSummaryGridShowMoreLessWrapper-"] a,
+        div[class*="UnifiedProductCardImageCreditText-"],
+        div[data-testid="ReviewPageMainContent"] :is(span,div) {
+            color: hsl(from rgb(26, 26, 26) h s calc(100 - l)) !important;
+        }
+
+        button[class*="UnifiedProductCardProConsAccordionItemContainerButton-"] svg path {
+            fill: white;
+        }
+
+        /*
+        .page
         header.site-navigation,
         #bookmark,
         #link-banner,
         .article-white-background,
         a.button,
-/*         div[class*="GridWrapper-"], */
         header > div:first-child,
         nav {
             background-color: black !important;
         }
-        
+
         h2,
         h1,
-        /* div[data-testid="ContentHeaderRubricDateBlock"] :is(.rubric__link, time), */
         .caption__credit,
         div[data-testid="SectionTitle"] header,
-/*         nav a:link, */
         .standard-navigation__section--utility-links-login a,
         div[class*="ProductSummaryGridShowMoreLessWrapper-"] a,
         span[data-testid="hamburger_menu"],
@@ -51,8 +173,8 @@
         nav a {
             color: white !important;
         }
-        
-        .article-body__content :is(li, p, a:not(.button):link, a:not(.button):visited),
+
+        article :is(li, p, a:not(.button):link, a:not(.button):visited),
         .recirc-list__items .byline__name,
         .heading-h3,
         .heading-h4,
@@ -62,108 +184,102 @@
         span[class*="GalleryEmbedControlsCounterIndex-"],
         div[class*="GalleryEmbedCaptionSlideBody-"],
         header[class*="ProductSummaryGridTitle-"],
-        div[class*="ProductSummaryBrandAndName-"],
         .caption__text,
         div[class*="PullQuoteEmbedCredit-"],
         .lead-in-text,
         .rubric.link,
-        div[data-testid="ContentHeaderRubric"] time {
+        div[data-testid="ContentHeaderRubric"] time,
+        .product-offer :is(span, del) {
             color: hsl(0 0% 90% / 1) !important;
         }
-        
+
         #main-content a:not(.button):hover,
         nav a:hover {
             color: hsl(201 95% 62% / 1) !important;
         }
-        
-        /* .content-header__accreditation div, */
+
         .summary-item__content .summary-item__dek,
         .content-header-text div,
         div[class*="ContentHeaderDek-"],
         span[class*="MixedMediaCarouselTextCaption-"] {
             color: hsl(0 0% 80% / 1) !important;
         }
-        
+
         .contributors span,
         div[data-testid="TagCloudWrapper"] > span,
         span[class*="GalleryEmbedControlsCounterCount-"],
         div[class*="GalleryEmbedCredit-"] {
             color: hsl(0 0% 54% / 1);
         }
-        
+
         header.site-navigation {
             border-bottom-color: hsl(0 0% 10% / 1);
         }
-        
+
         .standard-navigation__section--utility-links-login::after {
             background-color: hsl(0 0% 10% / 1) !important;
         }
-        
+
         nav svg g,
         .standard-navigation__drawer-toggle svg path,
         .social-icons__link .icon path,
         button[class*="GalleryEmbedControlsButton-"] svg {
             fill: white !important;
         }
-        
+
+
+
         header.site-navigation a[data-testid="Logo"] img,
         #link-banner nav img,
         img[src$="/divider-guides.png"] {
             filter: invert(100%) hue-rotate(180deg);
         }
-        
+
         a[aria-label="Search"] svg path {
             fill: hsl(0 0% 80% / 1);
         }
-        
+
         #bookmark {
             border-color: hsl(0 0% 40% / 1);
         }
-        
+
         #bookmark .icon-bookmark-stroke {
             stroke: white;
         }
-        
-        /*header .byline__name {
-            background-color: white;
-        }*/
-        
+
         header .byline__name :is(a, a:link, a:visited) {
             color: black !important;
             background-color: white !important;
         }
-        
+
         .gallery-embed > span[class*="GalleryEmbedSwipe-"] {
             background-color: hsl(0 0% 5% / 1);
         }
-        
+
         .review-rating-data__info-button {
             background-color: transparent !important;
         }
-        
-        button[class*="GalleryEmbedControlsButton-"] {
-            border-color: white;
+
+        button[class*="GalleryEmbedControlsButton-"],
+        a.link-button.primary.outlined {
+            border-color: white !important;
         }
-        
+
         button[class*="GalleryEmbedControlsButton-"][aria-disabled="true"] {
             border-color: transparent;
         }
-        
+
         div[class*="PullQuoteDecorativeBorder-"] {
             border-color: hsl(0 0% 90% / 1);
         }
-        
+
         .link-button.icon.text svg path {
             fill: hsl(0 0% 90% / 1);
         }
-        
+
         .link-button.icon.text:disabled svg path {
             fill: hsl(0 0% 40% / 1);
         }
-        
-        /*h1:not([class*="SplitScreenContentHeader"]) {
-            color: white !important;
-        }*/
-        
+        */
     }
 }
